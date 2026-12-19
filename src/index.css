@@ -61,46 +61,49 @@
   --glow: radial-gradient(120% 60% at 50% -10%, rgba(20, 184, 119, 0.16), transparent 60%);
 }
 
-html,
-body,
-#root {
-  height: 100%;
-}
-
-html {
-  background: var(--bg);
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  color: var(--fg);
-  background: var(--bg);
-  overscroll-behavior-y: none;
-  -webkit-font-smoothing: antialiased;
-  font-feature-settings: 'tnum' 1;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-input,
-textarea,
-select {
-  user-select: text;
-  -webkit-user-select: text;
-  font: inherit;
-  /* 16px — иначе iOS зумит страницу при фокусе */
-  font-size: max(16px, 1em);
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
+/* Базовые стили — в слое base, чтобы утилиты Tailwind (цвет, жирность) их перекрывали */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--fg);
+    background: var(--bg);
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'tnum' 1;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+    font: inherit;
+    /* 16px — иначе iOS зумит страницу при фокусе */
+    font-size: max(16px, 1em);
+  }
+  
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
 }
 
 .pt-safe {
