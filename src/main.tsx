@@ -8,3 +8,8 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// Только для разработки: доступ к БД из консоли/тестовых скриптов
+if (import.meta.env.DEV) {
+  void import('./db/db').then(({ db }) => Object.assign(window, { __db: db }));
+}

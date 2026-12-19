@@ -11,6 +11,7 @@ import { Home } from './screens/Home';
 import { Stats } from './screens/Stats';
 import { Debts } from './screens/Debts';
 import { Settings } from './screens/Settings';
+import { Onboarding } from './screens/Onboarding';
 import { setFeedbackPrefs } from './lib/feedback';
 import { fetchRates, ratesStale } from './lib/rates';
 
@@ -67,6 +68,7 @@ function Shell() {
       <QuickAdd />
       <TxEditor />
       <ToastHost />
+      {!settings.onboarded && <Onboarding />}
     </div>
   );
 }
