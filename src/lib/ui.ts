@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { TxType } from '../db/types';
+import type { Period } from './dates';
 
 export type Tab = 'home' | 'stats' | 'debts' | 'settings';
 
@@ -8,13 +9,15 @@ interface UIState {
   quickOpen: boolean;
   /** id редактируемой операции или 'new:<type>' для новой */
   editor: string | null;
-  /** Открыть отчёт для Claude */
-  report: boolean;
+  /** Отчёт для Claude: период или null */
+  report: Period | null;
   /** Подраздел настроек */
   settingsPage: string | null;
+  /** Отчёт открыт с периодом по умолчанию */
+  reportDefault: boolean;
 }
 
-let state: UIState = { tab: 'home', quickOpen: false, editor: null, report: false, settingsPage: null };
+let state: UIState = { tab: 'home', quickOpen: false, editor: null, report: null, settingsPage: null, reportDefault: false };
 const subs = new Set<() => void>();
 const set = (p: Partial<UIState>) => {
   state = { ...state, ...p };
@@ -37,8 +40,9 @@ export const ui = {
   editTx: (id: string) => set({ editor: id, quickOpen: false }),
   newTx: (type: TxType) => set({ editor: `new:${type}`, quickOpen: false }),
   closeEditor: () => set({ editor: null }),
-  openReport: () => set({ report: true }),
-  closeReport: () => set({ report: false }),
+  /** Без периода — текущий месяц */
+  openReport: (p?: Period) => set({ report: p ?? null, reportDefault: !p }),
+  closeReport: () => set({ report: null, reportDefault: false }),
   openSettings: (page: string | null) => set({ tab: 'settings', settingsPage: page }),
 };
 

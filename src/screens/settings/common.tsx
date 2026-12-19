@@ -33,7 +33,7 @@ export function Group({ title, children, footer }: { title?: string; children: R
 }
 
 export const EMOJIS = ['💳', '💵', '🏦', '🇺🇦', '🇨🇿', '💰', '🪙', '🏠', '🛒', '🍔', '🍕', '☕️', '🚇', '🚕', '⛽️', '📱', '💻', '💪', '💊', '🎮', '🎬', '🍺', '🎁', '👕', '✂️', '🐶', '📚', '✈️', '🧾', '🚨', '📦', '💼', '❤️', '✨', '🎓', '🔧', '🧴', '🚬', '🎵', '🏥'];
-export const COLORS = ['#3ddc97', '#4cc3ff', '#7c8cff', '#b48cff', '#ff8ab0', '#ff5c8a', '#ff6b6b', '#ff8a4c', '#ffd24c', '#9be15d', '#2dd4bf', '#9aa5a1'];
+export const COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263', '#a8423f', '#9aa5a1'];
 
 export function EmojiPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (

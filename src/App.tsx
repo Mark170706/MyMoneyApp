@@ -12,6 +12,7 @@ import { Stats } from './screens/Stats';
 import { Debts } from './screens/Debts';
 import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
+import { ReportSheet } from './screens/ReportSheet';
 import { setFeedbackPrefs } from './lib/feedback';
 import { fetchRates, ratesStale } from './lib/rates';
 
@@ -67,6 +68,7 @@ function Shell() {
       <TabBar />
       <QuickAdd />
       <TxEditor />
+      <ReportSheet />
       <ToastHost />
       {!settings.onboarded && <Onboarding />}
     </div>

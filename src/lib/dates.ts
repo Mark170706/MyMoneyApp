@@ -117,3 +117,10 @@ export const fromInputDate = (s: string, keepTimeOf?: number) => {
   const base = keepTimeOf ? new Date(keepTimeOf) : new Date();
   return new Date(y, m - 1, d, base.getHours(), base.getMinutes()).getTime();
 };
+
+/** Определить вид периода: целый месяц, неделя пн–вс или произвольный */
+export function periodKind(p: Period): 'month' | 'week' | 'custom' {
+  if (p.from === startOfMonth(p.from) && p.to === endOfMonth(p.from)) return 'month';
+  if (p.from === startOfWeek(p.from) && p.to === endOfWeek(p.from)) return 'week';
+  return 'custom';
+}
