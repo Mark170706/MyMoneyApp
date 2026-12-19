@@ -62,8 +62,8 @@ export const seedCategories = (): Category[] => {
 
 export const seedDebts = (now = Date.now()): Debt[] => [
   { id: 'debt-ex', name: 'Бывшая девушка', note: 'Личный долг', total: 1200, currency: 'USD', createdAt: now },
-  { id: 'debt-insurance', name: 'Страховка', note: 'Примерная сумма', total: 2000, currency: 'USD', createdAt: now },
-  { id: 'debt-fines', name: 'Штрафы', note: 'Примерная сумма', total: 5000, currency: 'CZK', createdAt: now },
+  { id: 'debt-insurance', name: 'Страховка', note: 'Примерная сумма', total: 2000, currency: 'USD', createdAt: now + 1 },
+  { id: 'debt-fines', name: 'Штрафы', note: 'Примерная сумма', total: 5000, currency: 'CZK', createdAt: now + 2 },
 ];
 
 export const seedRecurring = (): Recurring[] => [
