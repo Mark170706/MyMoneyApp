@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-card: var(--card);
+  --color-solid: var(--solid);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--c-ok);
+  --color-warn: var(--c-warn);
+  --color-over: var(--c-over);
+  --color-income: var(--income);
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0f0e;
+  --bg2: #111816;
+  --card: rgba(255, 255, 255, 0.055);
+  --solid: #161e1b;
+  --fg: #f2f7f5;
+  --muted: rgba(235, 245, 240, 0.58);
+  --faint: rgba(235, 245, 240, 0.32);
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #3ddc97;
+  --accent-ink: #04140d;
+  --income: #3ddc97;
+  --c-ok: #3ddc97;
+  --c-warn: #ffc94d;
+  --c-over: #ff5d5d;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --glow: radial-gradient(120% 60% at 50% -10%, rgba(61, 220, 151, 0.18), transparent 60%);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f5f4;
+  --bg2: #e8eeec;
+  --card: rgba(255, 255, 255, 0.78);
+  --solid: #ffffff;
+  --fg: #0d1512;
+  --muted: rgba(13, 21, 18, 0.58);
+  --faint: rgba(13, 21, 18, 0.34);
+  --line: rgba(13, 21, 18, 0.08);
+  --accent: #14b877;
+  --accent-ink: #ffffff;
+  --income: #0f9e64;
+  --c-ok: #19b874;
+  --c-warn: #e8a400;
+  --c-over: #e5484d;
+  --shadow: 0 10px 30px -14px rgba(20, 40, 30, 0.25);
+  --glow: radial-gradient(120% 60% at 50% -10%, rgba(20, 184, 119, 0.16), transparent 60%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+  /* 16px — иначе iOS зумит страницу при фокусе */
+  font-size: max(16px, 1em);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+.app-glow {
+  background-image: var(--glow);
+  background-repeat: no-repeat;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='date'] {
+  min-height: 1.5em;
+}
+input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+@layer components {
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  
+  .solid {
+    background: var(--solid);
+    border: 1px solid var(--line);
+  }
+  
+  .glass-strong {
+    background: color-mix(in srgb, var(--solid) 90%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+}
