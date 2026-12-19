@@ -13,6 +13,9 @@ import { Debts } from './screens/Debts';
 import { Settings } from './screens/Settings';
 import { Onboarding } from './screens/Onboarding';
 import { ReportSheet } from './screens/ReportSheet';
+import { PinLock } from './screens/PinLock';
+import { notifyDuePayments } from './lib/notify';
+import { dueDate } from './components/home/HomeCards';
 import { setFeedbackPrefs } from './lib/feedback';
 import { fetchRates, ratesStale } from './lib/rates';
 
@@ -42,12 +45,33 @@ function useRates() {
   }, [settings.manualRates, settings.rates]);
 }
 
+/** Замок: при старте и при возврате в приложение спустя минуту */
+function usePinLock(hash: string | undefined) {
+  const [locked, setLocked] = useState(!!hash);
+  useEffect(() => {
+    if (!hash) return setLocked(false);
+    let hiddenAt = 0;
+    const onVis = () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > 60_000) setLocked(true);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [hash]);
+  return [locked, () => setLocked(false)] as const;
+}
+
 function Shell() {
   const { tab } = useUI();
   const { settings } = useData();
   useTheme();
   useRates();
   useEffect(() => setFeedbackPrefs(settings.sound, settings.haptics), [settings.sound, settings.haptics]);
+  const [locked, unlock] = usePinLock(settings.pinHash);
+  const { recurring } = useData();
+  useEffect(() => {
+    if (settings.notifications && !locked) void notifyDuePayments(recurring, (r) => dueDate(r));
+  }, [settings.notifications, locked, recurring]);
 
   const Screen = { home: Home, stats: Stats, debts: Debts, settings: Settings }[tab];
   return (
@@ -71,6 +95,7 @@ function Shell() {
       <ReportSheet />
       <ToastHost />
       {!settings.onboarded && <Onboarding />}
+      {locked && settings.pinHash && <PinLock hash={settings.pinHash} onUnlock={unlock} />}
     </div>
   );
 }

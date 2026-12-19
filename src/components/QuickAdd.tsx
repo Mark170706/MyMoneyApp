@@ -76,6 +76,9 @@ export function QuickAdd() {
   const kind = text.trim().startsWith('+') || draft?.type === 'income' ? 'income' : 'expense';
   const catList = data.categories.filter((c) => c.kind === kind);
 
+  // Тап по чипу не должен уводить фокус из поля — иначе на iPhone закроется клавиатура
+  const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+
   const close = () => {
     inputRef.current?.blur();
     ui.closeQuick();
@@ -198,18 +201,18 @@ export function QuickAdd() {
           </div>
 
           {draft && draft.type !== 'transfer' && (
-            <div className="no-scrollbar -mx-3 mt-2 flex gap-2 overflow-x-auto px-3 pb-1">
+            <div onMouseDown={keepFocus} className="no-scrollbar -mx-3 mt-2 flex gap-2 overflow-x-auto px-3 pb-1">
               {catList.map((c) => (
-                <Chip key={c.id} active={draft.categoryId === c.id} color={c.color} onClick={() => setCatOverride(c.id)}>
+                <Chip key={c.id} active={draft.categoryId === c.id} color={c.color} onClick={() => { setCatOverride(c.id); inputRef.current?.focus(); }}>
                   {c.emoji} {c.name}
                 </Chip>
               ))}
             </div>
           )}
           {draft && draft.type !== 'transfer' && (
-            <div className="no-scrollbar -mx-3 mt-1 flex gap-2 overflow-x-auto px-3 pb-1">
+            <div onMouseDown={keepFocus} className="no-scrollbar -mx-3 mt-1 flex gap-2 overflow-x-auto px-3 pb-1">
               {data.accounts.map((a) => (
-                <Chip key={a.id} active={draft.accountId === a.id} onClick={() => setAccOverride(a.id)}>
+                <Chip key={a.id} active={draft.accountId === a.id} onClick={() => { setAccOverride(a.id); inputRef.current?.focus(); }}>
                   {a.emoji} {a.name}
                 </Chip>
               ))}
@@ -217,7 +220,7 @@ export function QuickAdd() {
           )}
 
           {!text && (
-            <div className="no-scrollbar -mx-3 mt-1 flex gap-2 overflow-x-auto px-3 pb-1">
+            <div onMouseDown={keepFocus} className="no-scrollbar -mx-3 mt-1 flex gap-2 overflow-x-auto px-3 pb-1">
               {suggestions.map((s) => (
                 <Chip
                   key={s}

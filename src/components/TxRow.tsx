@@ -1,4 +1,5 @@
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
+import { useRef } from 'react';
 import { useData } from '../hooks/useData';
 import type { Transaction } from '../db/types';
 import { fmt } from '../lib/money';
@@ -13,6 +14,8 @@ const THRESHOLD = 90;
 export function TxRow({ tx }: { tx: Transaction }) {
   const data = useData();
   const x = useMotionValue(0);
+  // Палец только что тянул строку — следующий click не должен открывать редактор
+  const dragging = useRef(false);
   const delOpacity = useTransform(x, [-THRESHOLD, -20, 0], [1, 0.4, 0]);
   const editOpacity = useTransform(x, [0, 20, THRESHOLD], [0, 0.4, 1]);
   const acc = data.accById.get(tx.accountId);
@@ -20,6 +23,7 @@ export function TxRow({ tx }: { tx: Transaction }) {
   const to = tx.toAccountId ? data.accById.get(tx.toAccountId) : undefined;
 
   const onDragEnd = async (_: unknown, info: PanInfo) => {
+    setTimeout(() => (dragging.current = false), 50);
     if (info.offset.x < -THRESHOLD) {
       feedback('delete');
       await animate(x, -500, { duration: 0.2 });
@@ -59,8 +63,9 @@ export function TxRow({ tx }: { tx: Transaction }) {
         dragDirectionLock
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.5}
+        onDragStart={() => (dragging.current = true)}
         onDragEnd={onDragEnd}
-        onClick={() => ui.editTx(tx.id)}
+        onClick={() => !dragging.current && ui.editTx(tx.id)}
         className="relative flex min-h-16 w-full items-center gap-3 bg-bg px-1 py-2 text-left"
       >
         <div
